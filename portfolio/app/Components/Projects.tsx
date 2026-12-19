@@ -8,8 +8,6 @@
 //   featured?: boolean;
 // };
 
-import Reveal from "./Reveal";
-
 // const projects: Project[] = [
 //   {
 //     number: "01",
@@ -287,7 +285,7 @@ import Reveal from "./Reveal";
 //     </section>
 //   );
 // }
-
+import Reveal from "./Reveal";
 type Project = {
   number: string;
   title: string;
@@ -424,56 +422,54 @@ export default function Projects() {
           </p>
         </div>
 
-        
-<div className="projects-grid">
-  {internshipProjects.map((project, index) => (
-    <Reveal key={project.number} delay={index * 120}>
-      <article className="project-card">
-        {project.image ? (
-          <div className="project-image">
-            <img
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              loading="lazy"
-            />
-          </div>
-        ) : (
-          <div className="project-image project-placeholder">
-            <span>{project.title}</span>
-            <small>Interactive Web Project</small>
-          </div>
-        )}
+        <div className="projects-grid">
+          {internshipProjects.map((project, index) => (
+            <Reveal key={project.number} delay={index * 120}>
+              <article className="project-card">
+                {project.image ? (
+                  <div className="project-image">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div className="project-image project-placeholder">
+                    <span>{project.title}</span>
+                    <small>Interactive Web Project</small>
+                  </div>
+                )}
 
-        <div className="project-card-content">
-          <div className="project-card-top">
-            <span className="project-number">{project.number}</span>
-            <span className="project-category">INTERNSHIP</span>
-          </div>
+                <div className="project-card-content">
+                  <div className="project-card-top">
+                    <span className="project-number">{project.number}</span>
+                    <span className="project-category">INTERNSHIP</span>
+                  </div>
 
-          <h4>{project.title}</h4>
-          <p className="project-description">{project.description}</p>
+                  <h4>{project.title}</h4>
+                  <p className="project-description">{project.description}</p>
 
-          <div className="project-tech">
-            {project.technologies.map((tech) => (
-              <span key={tech}>{tech}</span>
-            ))}
-          </div>
+                  <div className="project-tech">
+                    {project.technologies.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
 
-          <a
-            href={project.liveLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link"
-          >
-            View Live Project <span>↗</span>
-          </a>
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    View Live Project <span>↗</span>
+                  </a>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </article>
-    </Reveal>
-  ))}
-</div>
-  <span className="project-tech">so on...</span>
-
+        <span className="project-tech">so on...</span>
       </div>
     </section>
   );

@@ -613,27 +613,216 @@ body {
 
 /* Decorative glow */
 
+/* Floating orb */
 .hero-decoration {
   position: absolute;
-  top: 5%;
-  right: -5%;
-  width: 430px;
-  height: 430px;
-  z-index: -1;
+  top: 50%;
+  right: -100px;
+  transform: translateY(-50%);
+  width: 380px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  z-index: 0;
 }
 
 .hero-orb {
-  width: 100%;
-  height: 100%;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
+  position: relative;
   background: radial-gradient(
-    circle,
-    rgba(174, 148, 255, 0.16) 0%,
-    rgba(196, 180, 253, 0.08) 40%,
-    transparent 72%
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.95),
+    rgba(193, 170, 255, 0.8) 20%,
+    rgba(133, 100, 237, 0.65) 50%,
+    rgba(112, 75, 205, 0.2) 75%,
+    transparent 100%
   );
+  box-shadow:
+    inset -20px -25px 45px rgba(95, 58, 180, 0.2),
+    0 0 80px rgba(133, 100, 237, 0.2);
+  filter: blur(1px);
   animation: orbFloat 7s ease-in-out infinite;
+}
+
+.hero-orb::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border: 1px solid rgba(133, 100, 237, 0.18);
+  border-radius: 50%;
+  animation: orbRotate 18s linear infinite;
+}
+
+.hero-orb::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  top: 15%;
+  left: 18%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(18px);
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.04);
+  }
+}
+
+@keyframes orbRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .hero-decoration {
+    width: 200px;
+    height: 200px;
+    top: auto;
+    bottom: 20px;
+    right: -90px;
+    opacity: 0.45;
+  }
+
+  .hero-orb {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb,
+  .hero-orb::before {
+    animation: none;
+  }
+}
+
+/* Hero background grid */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+
+  background-image:
+    linear-gradient(rgba(133, 100, 237, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(133, 100, 237, 0.1) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 80%,
+    transparent
+  );
+}
+
+/* Animated light beams */
+.grid-beam {
+  position: absolute;
+  width: 2px;
+  height: 180px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(151, 119, 255, 0.9),
+    rgba(151, 119, 255, 0.2),
+    transparent
+  );
+  filter: blur(1px);
+  animation: beamMove 6s linear infinite;
+}
+
+.grid-beam-one {
+  left: 25%;
+  top: -180px;
+  animation-delay: 0s;
+}
+
+.grid-beam-two {
+  left: 55%;
+  top: -180px;
+  animation-delay: 2s;
+}
+
+.grid-beam-three {
+  left: 80%;
+  top: -180px;
+  animation-delay: 4s;
+}
+
+@keyframes beamMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(850px);
+    opacity: 0;
+  }
+}
+
+/* Keep hero content above the grid */
+.hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .hero-grid {
+    background-size: 38px 38px;
+    opacity: 0.35;
+  }
+
+  .grid-beam {
+    height: 120px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .grid-beam {
+    animation: none;
+  }
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
 }
 
 /* =========================
@@ -774,6 +963,223 @@ body {
     animation: none !important;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ==============================
+   HERO BACKGROUND EFFECTS
+================================= */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #faf9fc;
+}
+
+/* Grid background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+
+  background-image:
+    linear-gradient(rgba(133, 100, 237, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(133, 100, 237, 0.12) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    ellipse at 50% 45%,
+    black 15%,
+    rgba(0, 0, 0, 0.7) 55%,
+    transparent 85%
+  );
+}
+
+/* Moving beams */
+.grid-beam {
+  position: absolute;
+  top: -200px;
+  width: 2px;
+  height: 200px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(133, 100, 237, 0.9),
+    rgba(133, 100, 237, 0.15),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(133, 100, 237, 0.4);
+  animation: beamMove 7s linear infinite;
+}
+
+.grid-beam-one {
+  left: 22%;
+}
+
+.grid-beam-two {
+  left: 50%;
+  animation-delay: 2.3s;
+}
+
+.grid-beam-three {
+  left: 78%;
+  animation-delay: 4.6s;
+}
+
+@keyframes beamMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Floating orb behind the heading */
+.hero-decoration {
+  position: absolute;
+  top: 42%;
+  left: 42%;
+  width: 380px;
+  height: 380px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.95),
+    rgba(193, 170, 255, 0.7) 22%,
+    rgba(133, 100, 237, 0.38) 55%,
+    rgba(112, 75, 205, 0.08) 75%,
+    transparent 100%
+  );
+
+  box-shadow:
+    inset -20px -25px 45px rgba(95, 58, 180, 0.12),
+    0 0 100px rgba(133, 100, 237, 0.2);
+
+  filter: blur(3px);
+  animation: orbFloat 7s ease-in-out infinite;
+}
+
+.hero-orb::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border: 1px solid rgba(133, 100, 237, 0.2);
+  border-radius: 50%;
+  animation: orbRotate 18s linear infinite;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.04);
+  }
+}
+
+@keyframes orbRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Background glows */
+.hero-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.hero-glow-one {
+  background: #a78bfa;
+  top: 5%;
+  right: -150px;
+  animation: floatGlow 9s ease-in-out infinite alternate;
+}
+
+.hero-glow-two {
+  background: #c4b5fd;
+  bottom: 0;
+  left: -180px;
+  animation: floatGlow 11s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatGlow {
+  to {
+    transform: translate(-45px, 35px) scale(1.15);
+  }
+}
+
+/* Keep text and controls above orb */
+.hero-container > :not(.hero-decoration) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-grid {
+    background-size: 36px 36px;
+    opacity: 0.4;
+  }
+
+  .hero-decoration {
+    top: 35%;
+    left: 55%;
+    width: 230px;
+    height: 230px;
+    opacity: 0.45;
+  }
+
+  .hero-orb {
+    width: 180px;
+    height: 180px;
+  }
+
+  .grid-beam {
+    height: 130px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .grid-beam,
+  .hero-orb,
+  .hero-orb::before,
+  .hero-glow {
+    animation: none !important;
   }
 }
 
@@ -1002,6 +1408,117 @@ body {
   .highlight-item,
   .about-link {
     transition: none;
+  }
+}
+
+/* ==============================
+   ABOUT SHOOTING STARS
+================================= */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.about-shooting-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(133, 100, 237, 0.2),
+    rgba(133, 100, 237, 0.95)
+  );
+  opacity: 0;
+  transform: rotate(-35deg);
+  filter: drop-shadow(0 0 5px rgba(133, 100, 237, 0.6));
+  animation: shootingStar 5s linear infinite;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px 2px rgba(133, 100, 237, 0.5);
+}
+
+.star-one {
+  top: 12%;
+  left: 65%;
+  animation-delay: 0s;
+}
+
+.star-two {
+  top: 35%;
+  left: 85%;
+  animation-delay: 1.8s;
+}
+
+.star-three {
+  top: 60%;
+  left: 45%;
+  animation-delay: 3.2s;
+}
+
+.star-four {
+  top: 78%;
+  left: 75%;
+  animation-delay: 4.5s;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
+  }
+}
+
+/* Keep About content above stars */
+.about-container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .shooting-star {
+    width: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star {
+    animation: none;
+    display: none;
   }
 }
 
@@ -1244,6 +1761,173 @@ body {
   .skill-card-line {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* =================================
+   SKILLS ANIMATED GRID BACKGROUND
+================================= */
+
+.skills-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #faf9fc;
+}
+
+/* Grid background */
+
+.skills-grid-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(128, 100, 201, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 100, 201, 0.075) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+}
+
+/* Moving light beams */
+
+.skills-grid-beam {
+  position: absolute;
+  top: -220px;
+  width: 2px;
+  height: 220px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(128, 100, 201, 0.08),
+    rgba(128, 100, 201, 0.75),
+    rgba(196, 168, 245, 0.95),
+    transparent
+  );
+
+  filter: drop-shadow(0 0 6px rgba(128, 100, 201, 0.7));
+
+  animation: skillsBeamMove 7s linear infinite;
+}
+
+.beam-one {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.beam-two {
+  left: 50%;
+  animation-delay: 2.3s;
+}
+
+.beam-three {
+  left: 80%;
+  animation-delay: 4.5s;
+}
+
+@keyframes skillsBeamMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(130vh);
+    opacity: 0;
+  }
+}
+
+/* Glowing dots */
+
+.skills-glow-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 6px 2px rgba(128, 100, 201, 0.45),
+    0 0 18px 4px rgba(128, 100, 201, 0.2);
+
+  animation: skillsDotPulse 3s ease-in-out infinite;
+}
+
+.dot-one {
+  top: 18%;
+  left: 20%;
+}
+
+.dot-two {
+  top: 38%;
+  left: 75%;
+  animation-delay: 0.8s;
+}
+
+.dot-three {
+  top: 70%;
+  left: 42%;
+  animation-delay: 1.5s;
+}
+
+.dot-four {
+  top: 85%;
+  left: 88%;
+  animation-delay: 2s;
+}
+
+@keyframes skillsDotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Keep Skills content above background */
+
+.skills-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-grid-beam,
+  .skills-glow-dot {
+    animation: none;
   }
 }
 
@@ -1925,6 +2609,172 @@ body {
 }
 
 /* ========================================
+   EXPERIENCE ANIMATED GRID BACKGROUND
+======================================== */
+
+.experience-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Grid */
+
+.experience-grid-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(128, 100, 201, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 100, 201, 0.075) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+}
+
+/* Moving beams */
+
+.experience-grid-beam {
+  position: absolute;
+  top: -220px;
+  width: 2px;
+  height: 220px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(128, 100, 201, 0.08),
+    rgba(128, 100, 201, 0.75),
+    rgba(196, 168, 245, 0.95),
+    transparent
+  );
+
+  filter: drop-shadow(0 0 6px rgba(128, 100, 201, 0.7));
+
+  animation: experienceBeamMove 7s linear infinite;
+}
+
+.experience-grid-beam.beam-one {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.experience-grid-beam.beam-two {
+  left: 50%;
+  animation-delay: 2.3s;
+}
+
+.experience-grid-beam.beam-three {
+  left: 80%;
+  animation-delay: 4.5s;
+}
+
+@keyframes experienceBeamMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(130vh);
+    opacity: 0;
+  }
+}
+
+/* Glowing dots */
+
+.experience-glow-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 6px 2px rgba(128, 100, 201, 0.45),
+    0 0 18px 4px rgba(128, 100, 201, 0.2);
+
+  animation: experienceDotPulse 3s ease-in-out infinite;
+}
+
+.experience-glow-dot.dot-one {
+  top: 18%;
+  left: 20%;
+}
+
+.experience-glow-dot.dot-two {
+  top: 38%;
+  left: 75%;
+  animation-delay: 0.8s;
+}
+
+.experience-glow-dot.dot-three {
+  top: 70%;
+  left: 42%;
+  animation-delay: 1.5s;
+}
+
+.experience-glow-dot.dot-four {
+  top: 85%;
+  left: 88%;
+  animation-delay: 2s;
+}
+
+@keyframes experienceDotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Keep content above background */
+
+.experience-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-grid-beam,
+  .experience-glow-dot {
+    animation: none !important;
+  }
+}
+
+/* ========================================
    CONTACT SECTION
 ======================================== */
 
@@ -2280,10 +3130,7 @@ body {
   }
 }
 
-
-
 /* WhatsApp Floating Widget */
-
 
 .whatsapp-sticky {
   position: fixed;
@@ -2308,7 +3155,9 @@ body {
   color: white;
   background: #25d366;
   box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   animation: whatsappPulse 2.5s infinite;
 }
 
@@ -2412,7 +3261,9 @@ body {
   font-size: 13px;
   font-weight: 600;
   border-radius: 12px;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .whatsapp-chat-link:hover {
@@ -2421,7 +3272,8 @@ body {
 }
 
 @keyframes whatsappPulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
   }
   50% {
@@ -2466,7 +3318,6 @@ body {
   }
 }
 
-
 .footer-social-icon {
   width: 40px;
   height: 40px;
@@ -2477,8 +3328,11 @@ body {
   border: 1px solid #e9e5f1;
   border-radius: 50%;
   background: #fff;
-  transition: color 0.3s ease, background 0.3s ease,
-    border-color 0.3s ease, transform 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .footer-social-icon svg {

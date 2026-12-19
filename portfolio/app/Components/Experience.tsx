@@ -55,6 +55,19 @@ const experiences: ExperienceItem[] = [
 export default function Experience() {
   return (
     <section id="experience" className="experience-section">
+
+  {/* Animated grid background */}
+  <div className="experience-grid-background" aria-hidden="true">
+    <span className="experience-grid-beam beam-one" />
+    <span className="experience-grid-beam beam-two" />
+    <span className="experience-grid-beam beam-three" />
+
+    <span className="experience-glow-dot dot-one" />
+    <span className="experience-glow-dot dot-two" />
+    <span className="experience-glow-dot dot-three" />
+    <span className="experience-glow-dot dot-four" />
+  </div>
+
       <div className="experience-container">
         <div className="experience-heading">
           <span className="section-tag">
